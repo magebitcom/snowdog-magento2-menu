@@ -12,11 +12,15 @@ use Magento\ImportExport\Helper\Data as ImportExportHelper;
 use Magento\ImportExport\Model\Import as ImportModel;
 use Magento\MediaStorage\Model\File\UploaderFactory;
 use Snowdog\Menu\Model\ImportExport\File\Yaml;
-use Zend_Validate_File_Upload;
 
 class Source
 {
     const ENTITY = 'snowdog_menu';
+
+    /**
+     * INI_SIZE error code of both the Zend (up to Magento 2.4.5) and Laminas upload validators
+     */
+    private const ERROR_INI_SIZE = 'fileUploadErrorIniSize';
 
     /**
      * @var FileTransferFactory
@@ -86,7 +90,7 @@ class Source
         if (!$fileTransferAdapter->isValid(ImportModel::FIELD_NAME_SOURCE_FILE)) {
             $errors = $fileTransferAdapter->getErrors();
 
-            $errorMessage = $errors[0] === Zend_Validate_File_Upload::INI_SIZE
+            $errorMessage = $errors[0] === self::ERROR_INI_SIZE
                 ? $this->importExportHelper->getMaxUploadSizeMessage()
                 : __('The file was not uploaded.');
 

@@ -354,12 +354,8 @@ class Node extends AbstractModel implements NodeInterface, IdentityInterface
         if ($customerGroups == null) {
             return [];
         }
-        $customerGroups = explode(',', $customerGroups);
-        if (is_array($customerGroups) && !empty($customerGroups)) {
-            return $customerGroups;
-        }
 
-        return [];
+        return explode(',', $customerGroups);
     }
 
     public function setCustomerGroups($customerGroups)
