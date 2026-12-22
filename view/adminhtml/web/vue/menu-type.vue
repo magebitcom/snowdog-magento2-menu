@@ -108,7 +108,7 @@
         </template>
 
         <h2>
-          {{ translationsLabel }}
+            {{ translationsLabel }}
         </h2>
 
         <div class="admin__field field field-translations" style="margin-left: 0;">

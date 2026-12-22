@@ -5,9 +5,12 @@ namespace Snowdog\Menu\Api\Data;
 
 interface NodeTranslationInterface
 {
+    public const TRANSLATION_ID = 'translation_id';
     public const NODE_ID = 'node_id';
     public const STORE_ID = 'store_id';
     public const TITLE = 'title';
+    public const CREATED_AT = 'created_at';
+    public const UPDATED_AT = 'updated_at';
 
     /**
      * @return int

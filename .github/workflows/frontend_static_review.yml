@@ -1,16 +1,22 @@
 name: Frontend Static Review
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
 
 jobs:
   fe_test:
     name: Code Lint Analysis
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v3
-      - name: Use Node.js 14.x
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 14.x
-      - run: yarn
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
       - run: yarn lint
